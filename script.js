@@ -421,10 +421,10 @@ function renderLibrary() {
       <div class="dare-line ${dare.enabled ? "" : "disabled"}">
         <div>
           <strong>${escapeHtml(dare.text)}</strong>
-          <div class="tag-row"><span class="tag">${capitalize(dare.type)}</span></div>
+          <div class="tag-row"><span class="tag">${escapeHtml(capitalize(dare.type))}</span></div>
         </div>
         <label class="toggle-row">
-          <input type="checkbox" data-pack="${pack.id}" data-dare="${dare.id}" ${dare.enabled ? "checked" : ""} />
+          <input type="checkbox" data-pack="${escapeHtml(pack.id)}" data-dare="${escapeHtml(dare.id)}" ${dare.enabled ? "checked" : ""} />
           <span>${dare.enabled ? "On" : "Off"}</span>
         </label>
       </div>
@@ -434,17 +434,17 @@ function renderLibrary() {
       <div class="pack-top">
         <div>
           <h3>${escapeHtml(pack.categoryName)}</h3>
-          <p class="pack-meta">by ${escapeHtml(pack.author)} · ${pack.intensity}</p>
+          <p class="pack-meta">by ${escapeHtml(pack.author)} · ${escapeHtml(pack.intensity)}</p>
         </div>
         <div class="pack-actions">
           <span class="tag">${countEnabled(pack)} prompts</span>
           ${isUserPack ? `
             <label class="publish-toggle-pill publish-toggle-mini" title="${pack.isPublic ? "Unpublish" : "Publish to browse"}">
-              <input type="checkbox" data-publish="${pack.id}" ${pack.isPublic ? "checked" : ""} />
+              <input type="checkbox" data-publish="${escapeHtml(pack.id)}" ${pack.isPublic ? "checked" : ""} />
               <span class="publish-pill-track"><span class="publish-pill-thumb"></span></span>
               <span class="publish-pill-text">${pack.isPublic ? "Public" : "Private"}</span>
             </label>
-            <button class="delete-pack-btn" data-delete="${pack.id}" title="Delete pack">🗑</button>
+            <button class="delete-pack-btn" data-delete="${escapeHtml(pack.id)}" title="Delete pack">🗑</button>
           ` : `<span class="tag starter-tag">Starter</span>`}
         </div>
       </div>
@@ -488,14 +488,14 @@ function renderBrowse() {
           <h3>${escapeHtml(pack.categoryName)}</h3>
           <p>by ${escapeHtml(pack.author)}${isSeedPack ? " · <span class=\"seed-badge\">Starter Pack</span>" : ""}</p>
         </div>
-        <button class="primary-action small" data-add="${pack.id}" ${addedAlready ? "disabled" : ""}>${addedAlready ? "Added" : "Add to Library"}</button>
+        <button class="primary-action small" data-add="${escapeHtml(pack.id)}" ${addedAlready ? "disabled" : ""}>${addedAlready ? "Added" : "Add to Library"}</button>
       </div>
       <div class="tag-row">
-        <span class="tag">${pack.intensity}</span>
+        <span class="tag">${escapeHtml(pack.intensity)}</span>
         <span class="tag">${pack.dares.length} prompts</span>
       </div>
       <p>${pack.dares.slice(0, 2).map((d) => escapeHtml(d.text)).join(" · ")}</p>
-      ${isSeedPack ? "" : `<button class="report-btn" data-report="${pack.id}" data-name="${escapeHtml(pack.categoryName)}">⚑ Report</button>`}
+      ${isSeedPack ? "" : `<button class="report-btn" data-report="${escapeHtml(pack.id)}" data-name="${escapeHtml(pack.categoryName)}">⚑ Report</button>`}
     `;
     card.querySelector("[data-add]").addEventListener("click", (e) => addPackToLibrary(e.currentTarget.dataset.add));
     const reportBtn = card.querySelector("[data-report]");
@@ -740,13 +740,15 @@ function dedupePacksByIdentity(packs) {
 function normalizePack(pack) {
   return {
     ...pack,
+    id: String(pack.id || ""),
     categoryName: String(pack.categoryName || "Untitled Pack").trim(),
     author: String(pack.author || "Anonymous").trim(),
+    intensity: ["Lite", "Extreme", "NSFW", "Drinking"].includes(pack.intensity) ? pack.intensity : "Lite",
     source: pack.source || (pack.isPublic ? "community" : "local"),
     dares: Array.isArray(pack.dares) ? pack.dares.map((dare, i) => ({
-      id: dare.id || `${pack.id || "pack"}-dare-${i}`,
+      id: String(dare.id || `${pack.id || "pack"}-dare-${i}`),
       text: String(dare.text || "").trim(),
-      type: dare.type || inferType(String(dare.text || "")),
+      type: ["dare", "truth", "shot", "wildcard"].includes(dare.type) ? dare.type : inferType(String(dare.text || "")),
       enabled: dare.enabled !== false
     })).filter((d) => d.text) : []
   };

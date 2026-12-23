@@ -45,9 +45,20 @@
         <div class="gameplay-player-stage">
           <div class="pointer-disc gameplay-disc gameplay-disc-large gameplay-disc-polished">
             <div class="player-ring" id="player-ring"></div>
-            <div class="pointer-finger-image gameplay-arrow" id="pointer-finger" aria-hidden="true">
-              <div class="gameplay-arrow-shaft"></div>
-              <div class="gameplay-arrow-head"></div>
+            <div class="pointer-finger-image gameplay-arrow-svg" id="pointer-finger" aria-hidden="true">
+              <svg viewBox="0 0 80 220" width="80" height="220" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="arrowGrad" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0%" stop-color="#ff6b6b" />
+                    <stop offset="55%" stop-color="#ff9a3d" />
+                    <stop offset="100%" stop-color="#ffe082" />
+                  </linearGradient>
+                </defs>
+                <!-- Arrow pointing straight UP (12 o'clock = 0deg) -->
+                <polygon points="40,8 66,54 50,54 50,152 30,152 30,54 14,54" fill="url(#arrowGrad)" />
+                <circle cx="40" cy="110" r="14" fill="#130f17" stroke="#ffe082" stroke-width="3" />
+                <circle cx="40" cy="110" r="5" fill="#ffe082" />
+              </svg>
             </div>
           </div>
           <div class="result-block emphasis chooser-result gameplay-result-card gameplay-result-card-wide">
@@ -56,7 +67,7 @@
           </div>
         </div>
         <div class="gameplay-panel-actions">
-          <button class="secondary-action" id="spin-player" type="button">Spin Arrow</button>
+          <button class="primary-action" id="spin-player" type="button">Spin Arrow (Space)</button>
         </div>
       </div>
     </section>
@@ -71,29 +82,42 @@
         </div>
 
         <div class="gameplay-focus-banner">
-          <span class="gameplay-focus-label">Current Player</span>
-          <span class="gameplay-focus-value" id="focus-player">Waiting for a spin</span>
+          <div>
+            <span class="gameplay-focus-label">Current Player</span>
+            <div class="gameplay-focus-value" id="focus-player">Waiting for a spin</div>
+          </div>
+          <button class="ghost-action small" id="change-player-btn" type="button">Switch Player</button>
         </div>
+
+        <div class="gameplay-turn-strip" id="turn-strip"></div>
 
         <div class="gameplay-dare-layout">
           <section class="gameplay-panel">
             <div class="outcome-stage gameplay-wheel-stage">
               <div class="wheel-shell gameplay-wheel-shell">
-                <div class="wheel-pointer"></div>
-                <!-- Fix #2: wheel with visible SVG segment labels -->
+                <div class="wheel-pointer" id="wheel-pointer"></div>
                 <div class="wheel" id="dare-wheel">
                   <svg class="wheel-labels" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <text transform="rotate(45,180,180) translate(180,80)" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-size="22" font-weight="700" font-family="Space Grotesk,sans-serif">TRUTH</text>
-                    <text transform="rotate(135,180,180) translate(180,80)" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-size="22" font-weight="700" font-family="Space Grotesk,sans-serif">DARE</text>
-                    <text transform="rotate(225,180,180) translate(180,80)" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-size="20" font-weight="700" font-family="Space Grotesk,sans-serif">SHOT</text>
-                    <text transform="rotate(315,180,180) translate(180,80)" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-size="17" font-weight="700" font-family="Space Grotesk,sans-serif">WILD</text>
+                    <!-- Crisp slice dividers at 0, 90, 180, 270 deg -->
+                    <line x1="180" y1="0" x2="180" y2="360" stroke="rgba(19,15,23,0.45)" stroke-width="3" />
+                    <line x1="0" y1="180" x2="360" y2="180" stroke="rgba(19,15,23,0.45)" stroke-width="3" />
+                    <!-- Outer rim peg dots -->
+                    <circle cx="180" cy="12" r="4" fill="rgba(255,255,255,0.75)" />
+                    <circle cx="348" cy="180" r="4" fill="rgba(255,255,255,0.75)" />
+                    <circle cx="180" cy="348" r="4" fill="rgba(255,255,255,0.75)" />
+                    <circle cx="12" cy="180" r="4" fill="rgba(255,255,255,0.75)" />
+                    <!-- Segment labels centered at 45, 135, 225, 315 deg -->
+                    <text transform="rotate(45,180,180) translate(180,76)" text-anchor="middle" fill="#130f17" font-size="22" font-weight="800" font-family="Space Grotesk,sans-serif">TRUTH</text>
+                    <text transform="rotate(135,180,180) translate(180,76)" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800" font-family="Space Grotesk,sans-serif">DARE</text>
+                    <text transform="rotate(225,180,180) translate(180,76)" text-anchor="middle" fill="#130f17" font-size="21" font-weight="800" font-family="Space Grotesk,sans-serif">SHOT</text>
+                    <text transform="rotate(315,180,180) translate(180,76)" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="800" font-family="Space Grotesk,sans-serif">WILD</text>
                   </svg>
-                  <div class="wheel-center">Spin</div>
+                  <button class="wheel-center" id="wheel-center-btn" type="button" aria-label="Spin the wheel">SPIN</button>
                 </div>
               </div>
             </div>
             <div class="gameplay-panel-actions">
-              <button class="primary-action" id="spin-dare" type="button">Spin Wheel</button>
+              <button class="primary-action" id="spin-dare" type="button">Spin Wheel (Space)</button>
             </div>
           </section>
 
@@ -101,7 +125,7 @@
             <div class="result-grid gameplay-results-grid">
               <div class="result-block">
                 <p class="result-label">Wheel Result</p>
-                <p class="result-text" id="selected-outcome">Truth, Dare, or Shot will appear here.</p>
+                <p class="result-text" id="selected-outcome">Truth, Dare, Shot, or Wildcard will appear here.</p>
               </div>
               <div class="result-block emphasis gameplay-prompt-card">
                 <p class="result-label">Prompt</p>
@@ -109,9 +133,8 @@
               </div>
             </div>
             <div class="gameplay-panel-actions dare-actions">
-              <!-- Fix #7: skip button -->
-              <button class="ghost-action gameplay-hidden" id="skip-dare" type="button">Skip / Pass</button>
-              <button class="ghost-action gameplay-hidden" id="next-round-link" type="button">Next Player →</button>
+              <button class="ghost-action gameplay-hidden" id="skip-dare" type="button">Skip / Redraw</button>
+              <button class="primary-action gameplay-hidden" id="next-round-link" type="button">Next Player →</button>
             </div>
           </section>
         </div>

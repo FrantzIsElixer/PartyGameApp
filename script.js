@@ -116,7 +116,12 @@ const seedPublicPacks = [
     dares: [
       { id: "d1", text: "Do your best celebrity impression for 20 seconds.", type: "dare", enabled: true },
       { id: "d2", text: "Who here would survive longest in a zombie apocalypse?", type: "truth", enabled: true },
-      { id: "d3", text: "Take one dramatic runway walk across the room.", type: "dare", enabled: true }
+      { id: "d3", text: "Take one dramatic high-fashion runway walk across the room.", type: "dare", enabled: true },
+      { id: "d13", text: "What's the last lie you told just to get out of social plans?", type: "truth", enabled: true },
+      { id: "d14", text: "Deliver a passionate 30-second breakup speech to a couch pillow or lamp.", type: "dare", enabled: true },
+      { id: "d15", text: "Take a sip if you've ever pretended to be on the phone to avoid someone in public.", type: "shot", enabled: true },
+      { id: "d16", text: "Have you ever practiced an argument or speech in the mirror? What was it about?", type: "truth", enabled: true },
+      { id: "d17", text: "Voice Box: For the next 2 rounds, you must sing everything you want to say.", type: "wildcard", enabled: true }
     ]
   },
   {
@@ -124,8 +129,13 @@ const seedPublicPacks = [
     isPublic: true, intensity: "Extreme", source: "community",
     dares: [
       { id: "d4", text: "Text someone in the room using only song lyrics for one minute.", type: "dare", enabled: true },
-      { id: "d5", text: "Take a shot or reveal your most chaotic drunk story.", type: "shot", enabled: true },
-      { id: "d6", text: "Let the group pick a dance you must perform right now.", type: "dare", enabled: true }
+      { id: "d5", text: "Take a shot or reveal your most chaotic night-out story.", type: "shot", enabled: true },
+      { id: "d6", text: "Let the group pick a dance you must perform right now.", type: "dare", enabled: true },
+      { id: "d18", text: "Show the group the last three photos in your camera roll — no skipping.", type: "dare", enabled: true },
+      { id: "d19", text: "What is something you searched on your phone this week you'd hate read aloud?", type: "truth", enabled: true },
+      { id: "d20", text: "Take a sip if you've ever been kicked out of a bar, club, or venue.", type: "shot", enabled: true },
+      { id: "d21", text: "Let the person to your left draw a tiny doodle on your hand or arm.", type: "dare", enabled: true },
+      { id: "d22", text: "Confession Booth: Tell a secret nobody here knows. If it's shocking, everyone else drinks; if it's tame, take 2 sips.", type: "wildcard", enabled: true }
     ]
   },
   {
@@ -134,7 +144,12 @@ const seedPublicPacks = [
     dares: [
       { id: "d7", text: "Reveal your boldest first-date move.", type: "truth", enabled: true },
       { id: "d8", text: "Whisper your best fake pickup line to the person on your left.", type: "dare", enabled: true },
-      { id: "d9", text: "Take a sip if you've flirted your way out of trouble.", type: "shot", enabled: true }
+      { id: "d9", text: "Take a sip if you've flirted your way out of trouble.", type: "shot", enabled: true },
+      { id: "d23", text: "What is the most embarrassing thing you've ever done to get a crush's attention?", type: "truth", enabled: true },
+      { id: "d24", text: "Who in this room do you think has the wildest dating history? Explain why.", type: "truth", enabled: true },
+      { id: "d25", text: "Take a sip if you've ever sent a text to an ex you regretted before the night ended.", type: "shot", enabled: true },
+      { id: "d26", text: "Give the person across from you your best 10-second slow-motion movie look.", type: "dare", enabled: true },
+      { id: "d27", text: "Left vs. Right: Point left or right — that player must answer your next truth or take 2 sips.", type: "wildcard", enabled: true }
     ]
   },
   {
@@ -143,7 +158,83 @@ const seedPublicPacks = [
     dares: [
       { id: "d10", text: "Invent a house cocktail name for the person across from you.", type: "dare", enabled: true },
       { id: "d11", text: "Take a shot of your choice.", type: "shot", enabled: true },
-      { id: "d12", text: "Truth: what drink order is your biggest red flag?", type: "truth", enabled: true }
+      { id: "d12", text: "What drink order is your biggest red flag?", type: "truth", enabled: true },
+      { id: "d28", text: "Take a sip if you've ever flirted with a bartender purely for free drinks.", type: "shot", enabled: true },
+      { id: "d29", text: "Pour a mystery mix (water/soda/drink) and rate it like a snobby sommelier.", type: "dare", enabled: true },
+      { id: "d30", text: "What's the worst hangover story you're willing to admit?", type: "truth", enabled: true },
+      { id: "d31", text: "Drink with your non-dominant hand for the next 3 rounds — slip up and take a sip.", type: "wildcard", enabled: true },
+      { id: "d32", text: "Give a 15-second dramatic toast to the host like it's a royal wedding.", type: "dare", enabled: true }
+    ]
+  },
+  {
+    id: "pub-5", categoryName: "King's Cup Classics", author: "RingOfFire",
+    isPublic: true, intensity: "Drinking", source: "community",
+    dares: [
+      { id: "kc1", text: "Waterfall! Everyone starts drinking at the same time — you can't stop until the person to your left stops.", type: "shot", enabled: true },
+      { id: "kc2", text: "Thumb Master: For the next 3 rounds, whenever you put your thumb on the table, last person to copy drinks.", type: "wildcard", enabled: true },
+      { id: "kc3", text: "Question Master: Anyone who answers a direct question from you for the next 2 rounds must take a sip.", type: "wildcard", enabled: true },
+      { id: "kc4", text: "Categories: Pick a category (e.g. Beer Brands, 90s Movies). Go around the circle; first person to blank drinks.", type: "dare", enabled: true },
+      { id: "kc5", text: "Rhyme Time: Say a word. Go around the circle rhyming — first to hesitate or repeat takes a sip.", type: "dare", enabled: true },
+      { id: "kc6", text: "Pick a Mate: Choose your drinking buddy. Whenever you drink for the next 3 rounds, they drink too.", type: "wildcard", enabled: true },
+      { id: "kc7", text: "Heaven! Everyone point to the ceiling right now — last person to raise their hand drinks.", type: "shot", enabled: true },
+      { id: "kc8", text: "Make a Rule: Invent a rule everyone must follow for 3 rounds (e.g. no saying 'drink' or 'no pointing').", type: "wildcard", enabled: true },
+      { id: "kc9", text: "What's one house rule from a past party that went completely off the rails?", type: "truth", enabled: true }
+    ]
+  },
+  {
+    id: "pub-6", categoryName: "Never Have I Ever", author: "PartyDeck",
+    isPublic: true, intensity: "Drinking", source: "community",
+    dares: [
+      { id: "nh1", text: "Never have I ever stalked an ex so deep I accidentally liked a photo from 3 years ago. Drink if you have!", type: "shot", enabled: true },
+      { id: "nh2", text: "Never have I ever googled my own name to see what comes up. Take a sip if guilty.", type: "shot", enabled: true },
+      { id: "nh3", text: "Never have I ever blamed a fart on a pet, a chair, or an appliance. Drink if you have!", type: "shot", enabled: true },
+      { id: "nh4", text: "Never have I ever pretended to be sick to get out of work or social plans. Take a sip!", type: "shot", enabled: true },
+      { id: "nh5", text: "Never have I ever fallen asleep on transit and missed my stop. Drink if guilty!", type: "shot", enabled: true },
+      { id: "nh6", text: "Confess the pettiest reason you've ever stopped talking to someone.", type: "truth", enabled: true },
+      { id: "nh7", text: "Act out your worst 'caught red-handed' moment in 15 seconds without speaking.", type: "dare", enabled: true },
+      { id: "nh8", text: "Everyone who has eaten an entire family-sized bag of chips alone in one sitting takes a sip!", type: "wildcard", enabled: true }
+    ]
+  },
+  {
+    id: "pub-7", categoryName: "Most Likely To", author: "GroupVote",
+    isPublic: true, intensity: "Lite", source: "community",
+    dares: [
+      { id: "ml1", text: "On 3, everyone points: Who's most likely to accidentally set their kitchen on fire making toast? Most votes sips!", type: "wildcard", enabled: true },
+      { id: "ml2", text: "On 3, everyone points: Who's most likely to text a screenshot back to the person they were talking about?", type: "wildcard", enabled: true },
+      { id: "ml3", text: "On 3, everyone points: Who's most likely to lose their phone, wallet, or keys on a night out?", type: "wildcard", enabled: true },
+      { id: "ml4", text: "On 3, everyone points: Who's most likely to show up fashionably late to their own wedding?", type: "wildcard", enabled: true },
+      { id: "ml5", text: "Who in this room is most likely to end up on a reality dating show, and what's their tagline?", type: "truth", enabled: true },
+      { id: "ml6", text: "Do an impression of the person sitting to your right ordering food at 2 AM.", type: "dare", enabled: true },
+      { id: "ml7", text: "Take a sip if you've ever slept through three or more consecutive alarms.", type: "shot", enabled: true },
+      { id: "ml8", text: "What's the most absurd thing you've ever ordered on a delivery app after midnight?", type: "truth", enabled: true }
+    ]
+  },
+  {
+    id: "pub-8", categoryName: "Truth or Drink", author: "LateNight",
+    isPublic: true, intensity: "Extreme", source: "community",
+    dares: [
+      { id: "td1", text: "Answer truthfully or take 2 sips: What's a secret opinion you hold that would get you judged by this group?", type: "truth", enabled: true },
+      { id: "td2", text: "Answer truthfully or drink: If you had to swap lives with someone in this room for 24 hours, who and why?", type: "truth", enabled: true },
+      { id: "td3", text: "Answer truthfully or take 2 sips: What's the biggest white lie you've told someone at this party?", type: "truth", enabled: true },
+      { id: "td4", text: "Answer truthfully or drink: Who here gave the best first impression — and who gave the worst?", type: "truth", enabled: true },
+      { id: "td5", text: "Let the player across from you send one harmless emoji to the 3rd person in your recent texts.", type: "dare", enabled: true },
+      { id: "td6", text: "Take a sip and rate everyone's outfit tonight on a 10-second red-carpet commentary.", type: "shot", enabled: true },
+      { id: "td7", text: "Reverse Uno: Whoever suggested the last prompt must answer this round's truth or take a sip instead!", type: "wildcard", enabled: true },
+      { id: "td8", text: "Staring Contest: Pick two people to lock eyes right now. First to blink or laugh takes 2 sips.", type: "wildcard", enabled: true }
+    ]
+  },
+  {
+    id: "pub-9", categoryName: "Chaos Wildcards", author: "AfterHours",
+    isPublic: true, intensity: "Extreme", source: "community",
+    dares: [
+      { id: "cw1", text: "The Hydra: Everyone except you must stand up, spin around twice, and sit down. Last one sitting drinks!", type: "wildcard", enabled: true },
+      { id: "cw2", text: "Body Swap: For the next 2 rounds, swap seats with the person across from you and play as each other.", type: "wildcard", enabled: true },
+      { id: "cw3", text: "The Statue: Pick a trigger word. For the next 5 minutes, anyone who says it makes you freeze for 5 seconds.", type: "wildcard", enabled: true },
+      { id: "cw4", text: "Speak in a completely different accent until your next turn — break character and take a sip.", type: "dare", enabled: true },
+      { id: "cw5", text: "Take a sip if you're currently holding your phone or checked it in the last 2 minutes.", type: "shot", enabled: true },
+      { id: "cw6", text: "What's the most chaotic group chat message you've sent this month?", type: "truth", enabled: true },
+      { id: "cw7", text: "Do 10 squats while naming 5 movies — fail and take a sip.", type: "dare", enabled: true },
+      { id: "cw8", text: "Rule Maker: Nobody can say anyone's first name for the next 2 rounds. Slip up = 1 sip.", type: "wildcard", enabled: true }
     ]
   }
 ];
@@ -154,10 +245,16 @@ const seedLibraryPacks = [
     isPublic: false, intensity: "Lite", source: "local",
     dares: [
       { id: "m1", text: "Swap phones with someone for one selfie.", type: "dare", enabled: true },
-      { id: "m2", text: "Truth: who was your very first crush?", type: "truth", enabled: true },
-      { id: "m3", text: "Take a sip of water and make a toast to the group.", type: "shot", enabled: true }
+      { id: "m2", text: "Who was your very first crush?", type: "truth", enabled: true },
+      { id: "m3", text: "Take a sip of your drink and make a dramatic toast to the group.", type: "shot", enabled: true },
+      { id: "m4", text: "Who in this group would you call first to help hide a terrible haircut?", type: "truth", enabled: true },
+      { id: "m5", text: "Let the group pick your phone wallpaper for the next 10 minutes.", type: "dare", enabled: true },
+      { id: "m6", text: "Take a sip if you've ever ghosted someone and blamed 'busy week'.", type: "shot", enabled: true },
+      { id: "m7", text: "Group Vote: Everyone points to who takes the best selfies — winner gives a 5-second pose.", type: "wildcard", enabled: true },
+      { id: "m8", text: "Show your screen time report for today to the table.", type: "dare", enabled: true }
     ]
-  }
+  },
+  structuredClone(seedPublicPacks[0])
 ];
 
 // ─── State ────────────────────────────────────────────────────────────────────
@@ -172,6 +269,11 @@ const els = {
   jumpButtons: Array.from(document.querySelectorAll("[data-jump]")),
   metricLibrary: document.getElementById("metric-library"),
   metricPublic: document.getElementById("metric-public"),
+  metricPrompts: document.getElementById("metric-prompts"),
+  metricPlayers: document.getElementById("metric-players"),
+  homeFeaturedPacks: document.getElementById("home-featured-packs"),
+  selectAllPacks: document.getElementById("select-all-packs"),
+  clearAllPacks: document.getElementById("clear-all-packs"),
   playCategoryList: document.getElementById("play-category-list"),
   playerName: document.getElementById("player-name"),
   addPlayer: document.getElementById("add-player"),
@@ -276,6 +378,8 @@ function bindEvents() {
 
   els.browseSearch.addEventListener("input", renderBrowse);
   els.browseFilter.addEventListener("change", renderBrowse);
+  if (els.selectAllPacks) els.selectAllPacks.addEventListener("click", selectAllPacks);
+  if (els.clearAllPacks) els.clearAllPacks.addEventListener("click", clearAllPacks);
 }
 
 // ─── Render ───────────────────────────────────────────────────────────────────
@@ -284,6 +388,7 @@ function render() {
   setView(state.currentView, { skipSave: true });
   setPlayStep(state.playStep, { skipSave: true, force: true });
   renderMetrics();
+  renderHomeFeatured();
   renderPlayCategories();
   renderPlayerMode();
   renderPlayers();
@@ -325,6 +430,54 @@ function canAdvanceToReady() {
 function renderMetrics() {
   els.metricLibrary.textContent = state.libraryPacks.length;
   els.metricPublic.textContent = getAllPublicPacks().length;
+  if (els.metricPrompts) {
+    const totalPrompts = state.libraryPacks.reduce((sum, p) => sum + countEnabled(p), 0);
+    els.metricPrompts.textContent = totalPrompts;
+  }
+  if (els.metricPlayers) {
+    els.metricPlayers.textContent = state.players.length;
+  }
+}
+
+function renderHomeFeatured() {
+  if (!els.homeFeaturedPacks) return;
+  const featuredIds = ["pub-5", "pub-6", "pub-7", "pub-8"];
+  const allPublic = getAllPublicPacks();
+  const featured = featuredIds
+    .map((id) => allPublic.find((p) => p.id === id))
+    .filter(Boolean);
+  const packsToShow = featured.length ? featured : allPublic.slice(0, 4);
+
+  els.homeFeaturedPacks.innerHTML = "";
+  packsToShow.forEach((pack) => {
+    const inLibrary = state.libraryPacks.some((lp) => lp.id === pack.id || lp.categoryName === pack.categoryName);
+    const card = document.createElement("article");
+    card.className = "featured-pack-card";
+    const sample = pack.dares[0]?.text || "";
+    card.innerHTML = `
+      <div class="featured-pack-top">
+        <span class="tag intensity-tag">${escapeHtml(pack.intensity)}</span>
+        <span class="featured-pack-count">${pack.dares.length} prompts</span>
+      </div>
+      <h4>${escapeHtml(pack.categoryName)}</h4>
+      <p class="featured-pack-sample">${escapeHtml(sample)}</p>
+      <div class="featured-pack-actions">
+        <button class="${inLibrary ? "ghost-action" : "primary-action"} small" data-home-add="${escapeHtml(pack.id)}">
+          ${inLibrary ? "Play This Pack →" : "+ Add & Play"}
+        </button>
+      </div>
+    `;
+    card.querySelector("[data-home-add]").addEventListener("click", () => {
+      if (!inLibrary) addPackToLibrary(pack.id);
+      if (!state.selectedCategoryIds.includes(pack.id)) {
+        state.selectedCategoryIds = [...state.selectedCategoryIds, pack.id];
+        saveState();
+      }
+      setView("play");
+      showToast(`"${pack.categoryName}" selected for this round!`);
+    });
+    els.homeFeaturedPacks.appendChild(card);
+  });
 }
 
 function renderPlayCategories() {
@@ -343,6 +496,20 @@ function renderPlayCategories() {
     meta.textContent = `${pack.intensity} pack · ${countEnabled(pack)} prompts active`;
     els.playCategoryList.appendChild(node);
   });
+  updateSetupHint();
+}
+
+function updateSetupHint() {
+  if (!els.setupHint) return;
+  const selectedPacks = getPlayablePacks().filter((p) => state.selectedCategoryIds.includes(p.id));
+  if (!selectedPacks.length) {
+    els.setupHint.textContent = "Select at least one category to continue.";
+    els.setupHint.style.color = "";
+    return;
+  }
+  const activeCount = selectedPacks.reduce((sum, p) => sum + countEnabled(p), 0);
+  els.setupHint.textContent = `${selectedPacks.length} pack${selectedPacks.length === 1 ? "" : "s"} selected · ${activeCount} active prompts ready.`;
+  els.setupHint.style.color = "var(--accent-3)";
 }
 
 function renderPlayerMode() {
@@ -408,6 +575,8 @@ function renderPlayers() {
   });
 }
 
+const expandedLibraryIds = new Set(["my-1"]);
+
 function renderLibrary() {
   els.libraryList.innerHTML = "";
   if (!state.libraryPacks.length) {
@@ -416,7 +585,8 @@ function renderLibrary() {
   }
   state.libraryPacks.forEach((pack) => {
     const wrapper = document.createElement("article");
-    wrapper.className = "library-pack";
+    const isExpanded = expandedLibraryIds.has(pack.id);
+    wrapper.className = `library-pack${isExpanded ? " is-expanded" : ""}`;
     const dareLines = pack.dares.map((dare) => `
       <div class="dare-line ${dare.enabled ? "" : "disabled"}">
         <div>
@@ -434,10 +604,12 @@ function renderLibrary() {
       <div class="pack-top">
         <div>
           <h3>${escapeHtml(pack.categoryName)}</h3>
-          <p class="pack-meta">by ${escapeHtml(pack.author)} · ${escapeHtml(pack.intensity)}</p>
+          <p class="pack-meta">by ${escapeHtml(pack.author)} · ${escapeHtml(pack.intensity)} · ${countEnabled(pack)}/${pack.dares.length} active</p>
         </div>
         <div class="pack-actions">
-          <span class="tag">${countEnabled(pack)} prompts</span>
+          <button class="ghost-action small pack-expand-btn" data-expand="${escapeHtml(pack.id)}" type="button">
+            ${isExpanded ? "Hide Prompts ▲" : `Prompts (${pack.dares.length}) ▼`}
+          </button>
           ${isUserPack ? `
             <label class="publish-toggle-pill publish-toggle-mini" title="${pack.isPublic ? "Unpublish" : "Publish to browse"}">
               <input type="checkbox" data-publish="${escapeHtml(pack.id)}" ${pack.isPublic ? "checked" : ""} />
@@ -448,14 +620,41 @@ function renderLibrary() {
           ` : `<span class="tag starter-tag">Starter</span>`}
         </div>
       </div>
-      <div class="pack-dares">${dareLines}</div>
+      <div class="pack-dares${isExpanded ? "" : " hidden"}">
+        ${dareLines}
+        ${isUserPack ? `
+          <div class="quick-add-row">
+            <input type="text" class="quick-add-input" data-quick-input="${escapeHtml(pack.id)}" placeholder="Add another prompt to this pack..." maxlength="160" />
+            <select class="quick-add-type" data-quick-type="${escapeHtml(pack.id)}">
+              <option value="dare">Dare</option>
+              <option value="truth">Truth</option>
+              <option value="shot">Shot</option>
+              <option value="wildcard">Wildcard</option>
+            </select>
+            <button class="primary-action small" data-quick-add="${escapeHtml(pack.id)}" type="button">Add</button>
+          </div>
+        ` : ""}
+      </div>
     `;
+    wrapper.querySelector("[data-expand]").addEventListener("click", () => {
+      if (expandedLibraryIds.has(pack.id)) expandedLibraryIds.delete(pack.id);
+      else expandedLibraryIds.add(pack.id);
+      renderLibrary();
+    });
     wrapper.querySelectorAll('input[type="checkbox"][data-pack]').forEach((toggle) => {
       toggle.addEventListener("change", (e) => toggleDare(e.target.dataset.pack, e.target.dataset.dare));
     });
     if (isUserPack) {
       wrapper.querySelector("input[data-publish]").addEventListener("change", (e) => togglePublish(e.target.dataset.publish));
       wrapper.querySelector("[data-delete]").addEventListener("click", (e) => deletePack(e.currentTarget.dataset.delete));
+      const quickBtn = wrapper.querySelector("[data-quick-add]");
+      const quickInput = wrapper.querySelector("[data-quick-input]");
+      const quickType = wrapper.querySelector("[data-quick-type]");
+      if (quickBtn && quickInput && quickType) {
+        const submitQuick = () => quickAddPrompt(pack.id, quickInput.value, quickType.value);
+        quickBtn.addEventListener("click", submitQuick);
+        quickInput.addEventListener("keydown", (e) => { if (e.key === "Enter") submitQuick(); });
+      }
     }
     els.libraryList.appendChild(wrapper);
   });
@@ -578,6 +777,37 @@ function deletePack(packId) {
   render();
 }
 
+function selectAllPacks() {
+  state.selectedCategoryIds = getPlayablePacks().map((p) => p.id);
+  saveState();
+  renderPlayCategories();
+  renderReadyRoom();
+}
+
+function clearAllPacks() {
+  state.selectedCategoryIds = [];
+  saveState();
+  renderPlayCategories();
+  renderReadyRoom();
+}
+
+function quickAddPrompt(packId, rawText, type) {
+  const text = String(rawText || "").trim();
+  if (!text) return;
+  const pack = state.libraryPacks.find((p) => p.id === packId);
+  if (!pack) return;
+  pack.dares.push({
+    id: `custom-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+    text,
+    type: ["dare", "truth", "shot", "wildcard"].includes(type) ? type : "dare",
+    enabled: true
+  });
+  saveState();
+  savePackToDB(pack);
+  render();
+  showToast(`Prompt added to "${pack.categoryName}"`);
+}
+
 function addPackToLibrary(packId) {
   const pack = state.publicPacks.find((p) => p.id === packId);
   if (!pack) return;
@@ -586,10 +816,12 @@ function addPackToLibrary(packId) {
   state.libraryPacks.unshift(structuredClone({ ...pack, source: "local" }));
   saveState();
   renderMetrics();
+  renderHomeFeatured();
   renderLibrary();
   renderBrowse();
   renderPlayCategories();
   renderReadyRoom();
+  showToast(`"${pack.categoryName}" added to your library!`);
 }
 
 // Fix #5: validation on pack creation + Supabase sync
@@ -637,7 +869,9 @@ function createPack() {
 
   saveState();
   savePackToDB(pack); // sync new pack to DB
+  expandedLibraryIds.add(pack.id);
   render();
+  showToast(`Pack "${pack.categoryName}" created!`);
 }
 
 function resetRound() {
@@ -714,15 +948,37 @@ function saveState() {
 // ─── Normalizers ──────────────────────────────────────────────────────────────
 
 function normalizeState(nextState) {
-  const libraryPacks = dedupePacksById(nextState.libraryPacks?.length ? nextState.libraryPacks : structuredClone(seedLibraryPacks));
-  const publicPacks = dedupePacksByIdentity(nextState.publicPacks?.length ? nextState.publicPacks : structuredClone(seedPublicPacks));
+  const rawLibrary = nextState.libraryPacks?.length ? nextState.libraryPacks : structuredClone(seedLibraryPacks);
+  const libraryPacks = dedupePacksById(mergeSeedIntoPacks(rawLibrary, seedLibraryPacks));
+  const rawPublic = nextState.publicPacks?.length ? nextState.publicPacks : structuredClone(seedPublicPacks);
+  const publicPacks = dedupePacksByIdentity(mergeSeedIntoPacks(rawPublic, seedPublicPacks));
   const availableIds = new Set(libraryPacks.map((p) => p.id));
-  const selectedCategoryIds = (nextState.selectedCategoryIds?.length ? nextState.selectedCategoryIds : ["my-1", "pub-1"])
+  const rawSelected = Array.isArray(nextState.selectedCategoryIds)
+    ? nextState.selectedCategoryIds
+    : ["my-1", "pub-1"];
+  const selectedCategoryIds = rawSelected
     .filter((id, i, ids) => availableIds.has(id) && ids.indexOf(id) === i);
   return {
     ...nextState, libraryPacks, publicPacks,
-    selectedCategoryIds: selectedCategoryIds.length ? selectedCategoryIds : ["my-1", "pub-1"]
+    selectedCategoryIds
   };
+}
+
+function mergeSeedIntoPacks(existingPacks, seeds) {
+  const byId = new Map(existingPacks.map((p) => [p.id, p]));
+  seeds.forEach((seed) => {
+    const existing = byId.get(seed.id);
+    if (!existing) {
+      byId.set(seed.id, structuredClone(seed));
+    } else {
+      const existingDareIds = new Set((existing.dares || []).map((d) => d.id));
+      const newDares = (seed.dares || []).filter((d) => !existingDareIds.has(d.id));
+      if (newDares.length) {
+        existing.dares = [...(existing.dares || []), ...structuredClone(newDares)];
+      }
+    }
+  });
+  return Array.from(byId.values());
 }
 
 function dedupePacksById(packs) {
@@ -799,6 +1055,21 @@ function escapeHtml(value) {
 
 function showEl(el) { el && el.classList.remove("hidden"); }
 function hideEl(el) { el && el.classList.add("hidden"); }
+
+let toastTimer = null;
+function showToast(message) {
+  let toast = document.getElementById("app-toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "app-toast";
+    toast.className = "app-toast";
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add("visible");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2600);
+}
 
 // ─── Report Pack ──────────────────────────────────────────────────────────────
 

@@ -35,17 +35,28 @@
       <section class="view active" id="view-home">
         <div class="hero">
           <div>
-            <p class="eyebrow">Let's get the party started</p>
-            <h2>Choose your kind of chaos.</h2>
-            <p class="hero-copy">Jump into gameplay, edit your own dare libraries, or browse public packs to add to your collection.</p>
+            <p class="eyebrow">Digital Party Deck &amp; Chaos Wheel</p>
+            <h2>Spin the wheel. Spill the truth.</h2>
+            <p class="hero-copy">Replace physical card decks with one live party hub. Mix drinking game classics, custom dare packs, and a 4-way Truth, Dare, Shot &amp; Wildcard wheel.</p>
             <div class="hero-actions">
-              <button class="primary-action" data-jump="play">Play</button>
-              <button class="secondary-action" data-jump="edit">Edit Dares</button>
+              <button class="primary-action" data-jump="play">Start a Game →</button>
               <button class="secondary-action" data-jump="browse">Browse Packs</button>
+              <button class="ghost-action" data-jump="edit">Create Pack</button>
             </div>
           </div>
           <div class="hero-panel">
-            <div class="metric-row">
+            <div class="wheel-preview-card">
+              <div class="wheel-preview-mini" aria-hidden="true">
+                <div class="wheel-preview-center">SPIN</div>
+              </div>
+              <div class="wheel-preview-legend">
+                <div class="legend-item"><span class="legend-dot dot-truth"></span><div><strong>Truth</strong><small>Confessions &amp; hot takes</small></div></div>
+                <div class="legend-item"><span class="legend-dot dot-dare"></span><div><strong>Dare</strong><small>Live challenges &amp; stunts</small></div></div>
+                <div class="legend-item"><span class="legend-dot dot-shot"></span><div><strong>Take a Shot</strong><small>Sips, waterfalls &amp; penalties</small></div></div>
+                <div class="legend-item"><span class="legend-dot dot-wild"></span><div><strong>Wildcard</strong><small>Group rules &amp; chaos</small></div></div>
+              </div>
+            </div>
+            <div class="metric-row metric-row-4">
               <div class="metric-card">
                 <span class="metric-value" id="metric-library">0</span>
                 <span class="metric-label">My Packs</span>
@@ -54,15 +65,53 @@
                 <span class="metric-value" id="metric-public">0</span>
                 <span class="metric-label">Public Packs</span>
               </div>
-            </div>
-            <div class="pill-row">
-              <span class="pill">Lite</span>
-              <span class="pill">Extreme</span>
-              <span class="pill">NSFW</span>
-              <span class="pill">Drinking</span>
-              <span class="pill">Truth</span>
+              <div class="metric-card">
+                <span class="metric-value" id="metric-prompts">0</span>
+                <span class="metric-label">Active Prompts</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value" id="metric-players">0</span>
+                <span class="metric-label">Players Ready</span>
+              </div>
             </div>
           </div>
+        </div>
+
+        <div class="home-section">
+          <div class="home-section-head">
+            <div>
+              <p class="eyebrow">How a Round Works</p>
+              <h3>Three beats from lobby to chaos.</h3>
+            </div>
+          </div>
+          <div class="how-grid">
+            <article class="how-card">
+              <span class="how-step">01</span>
+              <h4>Pick Packs &amp; Crew</h4>
+              <p>Combine Lite, Extreme, NSFW, King's Cup, or your own custom packs, then add players for Rotation or Random mode.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-step">02</span>
+              <h4>Spin the Player Arrow</h4>
+              <p>The live ring locks in who's up next — no arguing over whose turn it is.</p>
+            </article>
+            <article class="how-card">
+              <span class="how-step">03</span>
+              <h4>Face the Chaos Wheel</h4>
+              <p>Land on Truth, Dare, Shot, or Wildcard with smart no-repeat tracking across the whole night.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="home-section">
+          <div class="home-section-head">
+            <div>
+              <p class="eyebrow">Starter &amp; Drinking Decks</p>
+              <h3>Popular packs ready to add.</h3>
+            </div>
+            <button class="ghost-action small" data-jump="browse">View All Packs →</button>
+          </div>
+          <div class="featured-packs-grid" id="home-featured-packs"></div>
         </div>
       </section>
 
@@ -90,6 +139,13 @@
                 <p class="section-copy">Combine lite, extreme, NSFW, or drinking packs before the game starts.</p>
               </div>
               <div class="play-screen-card">
+                <div class="setup-toolbar">
+                  <span class="sidebar-label" style="margin:0">Your Packs</span>
+                  <div class="setup-toolbar-actions">
+                    <button class="ghost-action small" id="select-all-packs" type="button">Select All</button>
+                    <button class="ghost-action small" id="clear-all-packs" type="button">Clear</button>
+                  </div>
+                </div>
                 <div id="play-category-list" class="category-list"></div>
               </div>
             </div>
